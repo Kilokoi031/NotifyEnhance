@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">通知增强</string>
+    <string name="xposed_description">长文本通知自动展开、禁止折叠为历史通知、禁止将通知收纳为通知组。提取自 HyperLight 的通知行为功能。</string>
+    <string name="page_title">通知增强</string>
+    <string name="long_text_title">长文本通知自动展开</string>
+    <string name="long_text_desc">长文本通知自动以展开状态显示</string>
+    <string name="fold_history_title">禁止折叠为历史通知</string>
+    <string name="fold_history_desc">通知不再折叠进历史通知</string>
+    <string name="group_disable_title">禁止将通知收纳为通知组</string>
+    <string name="group_disable_desc">将通知组内的通知作为独立通知显示</string>
+    <string name="settings_note">需要 HyperOS 4 + LSPosed(API 102)，仅作用于系统界面。修改后立即生效；如未生效，请点下方重启系统界面。</string>
+    <string name="restart_title">重启系统界面</string>
+    <string name="restart_desc">需要 root 权限</string>
+    <string name="hide_icon_title">隐藏桌面图标</string>
+    <string name="hide_icon_desc">隐藏后可从 LSPosed 管理器打开设置</string>
+    <string name="restart_ok">已发送重启指令</string>
+    <string name="restart_fail">重启失败，请确认已授予 root 权限</string>
+    <string name="back">返回</string>
+    <string-array name="xposedscope">
+        <item>com.android.systemui</item>
+    </string-array>
+</resources>

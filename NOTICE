@@ -1,0 +1,47 @@
+NotifyEnhance
+=============
+
+This module is a standalone extraction of three notification behaviour features
+from HyperLight:
+  - notification_long_text_auto_expand_enabled  (长文本通知自动展开)
+  - notification_disable_fold_history_enabled   (禁止折叠为历史通知)
+  - notification_group_disable_enabled          (禁止将通知收纳为通知组)
+
+Source of the features
+----------------------
+HyperLight (com.kiminonawa.HyperLight, "LiquidGlass", v1.2.6 API-102)
+  - The preference keys, the settings text and the hook targets:
+      ExpandableNotificationRow.isExpanded$1,
+      MiuiBaseNotifUtil.shouldSuppressFold,
+      GroupMemberManagerLegacy / GroupMembershipManagerImpl
+        (isGroupSummary / getGroupSummary / getChildren),
+      NotificationEntryAdapter.isGroupRoot
+    are taken from that module.
+
+Reference / cross-check
+-----------------------
+HyperChanger (btm_m) — https://github.com/ (AGPL-3.0-or-later)
+  - Its NotificationHooks.kt implements the same "disable notification history
+    folding" feature (MiuiBaseNotifUtil.shouldSuppressFold plus
+    FoldCoordinator.attach) and was used to confirm method shapes on HyperOS 4.
+
+Code carried over (adapted)
+---------------------------
+  app/src/main/java/com/kilokoi/notifyenhance/Xp.java
+    - Reflection / hook helper subset, adapted from FodAfterFace's Xp.java
+      (AGPL-3.0-only), which is itself based on HyperMusicCover-Enhanced
+      (Copyright (C) 2026 Lewewe, AGPL-3.0-only) and HyperMusicCover
+      (Copyright (C) 2026 zyl6932, AGPL-3.0-only).
+  app/src/main/java/com/kilokoi/notifyenhance/SettingsActivity.kt
+    - miuix settings page layout, following the FodAfterFace module.
+
+Licensing
+---------
+This module as a whole is distributed under AGPL-3.0-only (see LICENSE).
+
+The modern Xposed API (io.github.libxposed:api) is compile-only and not bundled.
+
+Third-party dependencies bundled into the APK
+---------------------------------------------
+  miuix (top.yukonga.miuix.kmp, compose-miuix-ui/miuix), Apache-2.0.
+  Jetpack Compose / androidx (The Android Open Source Project), Apache-2.0.
